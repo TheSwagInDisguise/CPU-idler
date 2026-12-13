@@ -1,0 +1,15 @@
+{
+  "appId": "io.github.cpuidler.game",
+  "appName": "CPU Idler",
+  "webDir": "dist",
+  "backgroundColor": "#070b16",
+  "android": {
+    "backgroundColor": "#070b16",
+    "allowMixedContent": false
+  },
+  "ios": {
+    "backgroundColor": "#070b16",
+    "contentInset": "never",
+    "scrollEnabled": false
+  }
+}

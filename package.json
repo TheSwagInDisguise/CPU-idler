@@ -1,0 +1,31 @@
+{
+  "name": "cpu-idler",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "assets": "node scripts/render-assets.cjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "description": "An idle game about building a computer, with a mod menu. Android, iOS and web.",
+  "engines": {
+    "node": ">=22"
+  }
+}

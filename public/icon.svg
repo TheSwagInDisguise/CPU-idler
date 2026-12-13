@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.4" r="0.75">
+      <stop offset="0" stop-color="#14224a"/>
+      <stop offset="1" stop-color="#070b16"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3cf0c5" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#3cf0c5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g fill="#9aa8c8">
+    <g id="row">
+      <rect x="322" y="190" width="26" height="90" rx="8"/><rect x="392" y="190" width="26" height="90" rx="8"/>
+      <rect x="462" y="190" width="26" height="90" rx="8"/><rect x="532" y="190" width="26" height="90" rx="8"/>
+      <rect x="602" y="190" width="26" height="90" rx="8"/><rect x="672" y="190" width="26" height="90" rx="8"/>
+    </g>
+    <use href="#row" transform="translate(0 554)"/>
+    <use href="#row" transform="rotate(90 512 512)"/>
+    <use href="#row" transform="rotate(90 512 512) translate(0 554)"/>
+  </g>
+  <rect x="262" y="262" width="500" height="500" rx="48" fill="#13203f" stroke="#3cf0c5" stroke-width="14"/>
+  <rect x="332" y="332" width="360" height="360" rx="28" fill="#0a1124" stroke="#2a3d66" stroke-width="8"/>
+  <circle cx="512" cy="512" r="200" fill="url(#glow)"/>
+  <g stroke="#3cf0c5" stroke-width="12" stroke-linecap="round" fill="none" stroke-opacity="0.8">
+    <path d="M412 512 H362"/><path d="M612 512 H662"/><path d="M512 412 V362"/><path d="M512 612 V662"/>
+  </g>
+  <text x="512" y="560" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="130" fill="#e6ecff" letter-spacing="10">CPU</text>
+</svg>
