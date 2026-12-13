@@ -59,8 +59,8 @@ Set these under *Settings → Secrets and variables → Actions*.
 |---|---|
 | `ANDROID_KEYSTORE_BASE64` | `base64 -w0 release.jks` |
 | `ANDROID_KEYSTORE_PASSWORD` | keystore password |
-| `ANDROID_KEY_ALIAS` | key alias |
-| `ANDROID_KEY_PASSWORD` | key password |
+| `ANDROID_KEY_ALIAS` | optional, defaults to `cpuidler` |
+| `ANDROID_KEY_PASSWORD` | optional, defaults to the keystore password |
 
 To create a keystore: `keytool -genkeypair -keystore release.jks -alias cpuidler -keyalg RSA -keysize 2048 -validity 10000`
 

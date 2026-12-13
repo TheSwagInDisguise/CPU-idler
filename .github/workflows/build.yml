@@ -113,7 +113,9 @@ jobs:
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > release.jks
-            echo "Using keystore from repository secrets"
+            echo "KEY_ALIAS=${KEY_ALIAS:-cpuidler}" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}" >> "$GITHUB_ENV"
+            echo "Using permanent keystore from repository secrets"
           else
             echo "::warning::No ANDROID_KEYSTORE_BASE64 secret set: signing with a throwaway key. Builds signed with different keys cannot update each other - see README."
             KEYSTORE_PASSWORD=android; KEY_ALIAS=cpuidler; KEY_PASSWORD=android
@@ -137,7 +139,7 @@ jobs:
           cp android/app/build/outputs/bundle/release/app-release.aab "out/CPU-Idler-v${VERSION}.aab"
           jarsigner -keystore release.jks -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" \
             -sigalg SHA256withRSA -digestalg SHA-256 "out/CPU-Idler-v${VERSION}.aab" "$KEY_ALIAS"
-          rm -f out/aligned.apk release.jks
+          rm -f out/aligned.apk out/*.idsig release.jks
 
       - uses: actions/upload-artifact@v4
         with:
